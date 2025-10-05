@@ -1,0 +1,198 @@
+//Base page//
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.PageFactory;
+
+public class BasePage {
+    protected WebDriver driver;
+
+    public BasePage(WebDriver driver) {
+        this.driver = driver;
+        PageFactory.initElements(driver, this);
+    }
+}
+
+
+
+//Register page// 
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class RegisterPage extends BasePage {
+    @FindBy(id = "username")
+    private WebElement usernameInput;
+
+    @FindBy(id = "email")
+    private WebElement emailInput;
+
+    @FindBy(id = "password")
+    private WebElement passwordInput;
+
+    @FindBy(id = "register")
+    private WebElement registerButton;
+
+    public RegisterPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void registerUser(String username, String email, String password) {
+        usernameInput.sendKeys(username);
+        emailInput.sendKeys(email);
+        passwordInput.sendKeys(password);
+        registerButton.click();
+    }
+}
+
+
+
+//Login page//
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class LoginPage extends BasePage {
+    @FindBy(id = "username")
+    private WebElement usernameInput;
+
+    @FindBy(id = "password")
+    private WebElement passwordInput;
+
+    @FindBy(id = "login")
+    private WebElement loginButton;
+
+    public LoginPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void loginUser(String username, String password) {
+        usernameInput.sendKeys(username);
+        passwordInput.sendKeys(password);
+        loginButton.click();
+    }
+}
+
+
+
+//Home page//
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class HomePage extends BasePage {
+    @FindBy(id = "laptops-tab")
+    private WebElement laptopsTab;
+
+    @FindBy(id = "smartwatches-tab")
+    private WebElement smartwatchesTab;
+
+    public HomePage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void openLaptopsTab() {
+        laptopsTab.click();
+    }
+
+    public void openSmartwatchesTab() {
+        smartwatchesTab.click();
+    }
+}
+
+
+
+//Product page//
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class ProductPage extends BasePage {
+    @FindBy(id = "add-to-cart")
+    private WebElement addToCartButton;
+
+    public ProductPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void addProductToCart() {
+        addToCartButton.click();
+    }
+}
+
+
+
+//Cart page// 
+
+import org.openqa.selenium.WebElement;
+import org.openqa.selenium.support.FindBy;
+
+public class CartPage extends BasePage {
+    @FindBy(id = "view-cart")
+    private WebElement viewCartButton;
+
+    @FindBy(id = "remove-item")
+    private WebElement removeItemButton;
+
+    @FindBy(id = "proceed-to-checkout")
+    private WebElement proceedToCheckoutButton;
+
+    public CartPage(WebDriver driver) {
+        super(driver);
+    }
+
+    public void viewCart() {
+        viewCartButton.click();
+    }
+
+    public void removeItem() {
+        removeItemButton.click();
+    }
+
+    public void proceedToCheckout() {
+        proceedToCheckoutButton.click();
+    }
+}
+
+
+
+//Test class// 
+
+import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.chrome.ChromeDriver;
+import org.testng.annotations.Test;
+
+public class TestClass {
+    WebDriver driver;
+
+    @Test
+    public void testE2EScenario() {
+        driver = new ChromeDriver();
+        driver.get("https:                
+
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.registerUser("//example.com");
+
+        RegisterPage registerPage = new RegisterPage(driver);
+        registerPage.registerUser("username", "email@example.com", "password");
+
+        LoginPage loginPage = new LoginPage(driver);
+        loginPage.loginUser("username", "password");
+
+        HomePage homePage = new HomePage(driver);
+        homePage.openLaptopsTab();
+
+        ProductPage productPage = new ProductPage(driver);
+        productPage.addProductToCart();
+
+        homePage.openSmartwatchesTab();
+        productPage.addProductToCart();
+
+        homePage.openSmartwatchesTab();
+        productPage.addProductToCart();
+
+        CartPage cartPage = new CartPage(driver);
+        cartPage.viewCart();
+        cartPage.removeItem();
+        cartPage.proceedToCheckout();
+    }
+}
